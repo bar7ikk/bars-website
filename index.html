@@ -4,126 +4,355 @@
 <head>
 <meta charset="UTF-8">
 <meta name="viewport" content="width=device-width, initial-scale=1.0">
-<title>BARС — Official</title>
+<title>† BARС †</title>
+<meta name="theme-color" content="#100b12">
+
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link href="https://fonts.googleapis.com/css2?family=Cormorant+Garamond:wght@400;500;600;700&family=Unbounded:wght@400;500;600;700&display=swap" rel="stylesheet">
 
 <style>
-* {
-    box-sizing: border-box;
+:root {
+  --bg: #100b12;
+  --panel: #1a121e;
+  --purple: #a77bab;
+  --pink: #d49abf;
+  --red: #8f344f;
+  --text: #eee4ed;
+  --muted: #a99aaa;
 }
 
+* { box-sizing: border-box; }
+
 body {
-    margin: 0;
-    min-height: 100vh;
-    background: #0b0b0e;
-    color: white;
-    font-family: Arial, sans-serif;
-    display: flex;
-    justify-content: center;
-    align-items: center;
-    padding: 30px 15px;
+  margin: 0;
+  min-height: 100vh;
+  color: var(--text);
+  background:
+    radial-gradient(ellipse at 50% 0%, #39203e 0%, transparent 48%),
+    radial-gradient(ellipse at 0% 80%, #321524 0%, transparent 40%),
+    var(--bg);
+  font-family: 'Cormorant Garamond', serif;
+  overflow-x: hidden;
+}
+
+body::before {
+  content: "✧  🦋  †  ✧  🦋  †  ✧";
+  position: fixed;
+  top: 12%;
+  left: -10px;
+  color: #c18bb7;
+  opacity: .12;
+  font-size: 30px;
+  letter-spacing: 30px;
+  pointer-events: none;
+  transform: rotate(-12deg);
+}
+
+body::after {
+  content: "†  ✧  🦋  †  ✧";
+  position: fixed;
+  bottom: 12%;
+  right: -20px;
+  color: #c18bb7;
+  opacity: .12;
+  font-size: 30px;
+  letter-spacing: 25px;
+  pointer-events: none;
+  transform: rotate(12deg);
 }
 
 .container {
-    width: 100%;
-    max-width: 480px;
-    text-align: center;
+  position: relative;
+  z-index: 1;
+  width: min(100% - 30px, 540px);
+  margin: 0 auto;
+  padding: 55px 0 35px;
+}
+
+.top-symbol {
+  text-align: center;
+  color: var(--pink);
+  font-size: 23px;
+  letter-spacing: 15px;
+  margin-bottom: 20px;
+}
+
+.profile {
+  text-align: center;
+  margin-bottom: 35px;
 }
 
 .avatar {
-    width: 120px;
-    height: 120px;
-    border-radius: 50%;
-    background: #292027;
-    border: 3px solid #e63946;
-    margin-bottom: 15px;
-    display: inline-flex;
-    align-items: center;
-    justify-content: center;
-    font-size: 42px;
+  width: 142px;
+  height: 142px;
+  margin: auto;
+  border-radius: 50%;
+  border: 2px solid #a77bab;
+  box-shadow: 0 0 25px #a77bab55, 0 0 60px #6d315533;
+  background: linear-gradient(145deg, #36213a, #140e17);
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  font-size: 65px;
+  position: relative;
+}
+
+.avatar::after {
+  content: "🦋";
+  position: absolute;
+  bottom: -9px;
+  right: -10px;
+  font-size: 30px;
+  filter: drop-shadow(0 0 8px #d49abf);
 }
 
 h1 {
-    font-size: 42px;
-    margin: 5px;
-    letter-spacing: 4px;
+  font-family: 'Unbounded', sans-serif;
+  font-size: clamp(35px, 9vw, 52px);
+  letter-spacing: 7px;
+  margin: 22px 0 8px;
+  color: #f1dced;
+  text-shadow: 0 0 20px #b66aab77;
 }
 
-.description {
-    color: #999;
-    margin-bottom: 35px;
+.subtitle {
+  color: var(--muted);
+  font-size: 19px;
+  letter-spacing: 3px;
 }
 
-.links {
-    display: flex;
-    flex-direction: column;
-    gap: 13px;
+.decor {
+  color: var(--purple);
+  font-size: 21px;
+  letter-spacing: 12px;
+  margin-top: 16px;
 }
 
-a {
-    display: block;
-    padding: 17px;
-    background: #19191f;
-    border: 1px solid #303038;
-    border-radius: 12px;
-    color: white;
-    text-decoration: none;
-    font-weight: bold;
-    transition: 0.2s;
+.section-title {
+  text-align: center;
+  font-family: 'Unbounded', sans-serif;
+  font-size: 13px;
+  letter-spacing: 3px;
+  color: var(--pink);
+  margin: 34px 0 17px;
 }
 
-a:hover {
-    background: #e63946;
-    transform: translateY(-3px);
+.donations {
+  display: flex;
+  flex-direction: column;
+  gap: 13px;
 }
 
-h2 {
-    margin-top: 35px;
-    font-size: 20px;
+.button {
+  position: relative;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  gap: 13px;
+  width: 100%;
+  padding: 19px;
+  text-decoration: none;
+  color: var(--text);
+  font-family: 'Unbounded', sans-serif;
+  font-size: 13px;
+  letter-spacing: 2px;
+  border: 1px solid #75516f;
+  border-radius: 9px;
+  background: linear-gradient(110deg, #291b2e, #1a121e);
+  box-shadow: 0 5px 20px #0005;
+  transition: .3s;
+  overflow: hidden;
+}
+
+.button:hover {
+  transform: translateY(-4px);
+  border-color: var(--pink);
+  box-shadow: 0 0 25px #b66aab44;
+  background: linear-gradient(110deg, #49304d, #291b2e);
+}
+
+.button svg {
+  width: 22px;
+  height: 22px;
+  fill: currentColor;
+  flex-shrink: 0;
+}
+
+.eu { border-left: 4px solid #c6a4d2; }
+.ru { border-left: 4px solid #a34e6d; }
+
+.socials {
+  display: grid;
+  grid-template-columns: 1fr 1fr;
+  gap: 12px;
+}
+
+.social {
+  padding: 17px 10px;
+  background: #1c1420;
+  border: 1px solid #453148;
+  border-radius: 8px;
+  color: #e6d6e7;
+  text-decoration: none;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  gap: 9px;
+  font-family: 'Unbounded', sans-serif;
+  font-size: 11px;
+  transition: .25s;
+}
+
+.social:hover {
+  background: #392540;
+  border-color: var(--purple);
+  transform: translateY(-3px);
+  box-shadow: 0 0 18px #a77bab33;
+}
+
+.social svg {
+  width: 20px;
+  height: 20px;
+  fill: currentColor;
+}
+
+.achievements {
+  border: 1px solid #59405a;
+  border-radius: 10px;
+  padding: 19px 17px;
+  background: linear-gradient(145deg, #211725, #171018);
+  box-shadow: 0 0 25px #0005;
+}
+
+.achievements h2 {
+  text-align: center;
+  font-family: 'Unbounded', sans-serif;
+  font-size: 13px;
+  line-height: 1.8;
+  letter-spacing: 1px;
+  color: #e4badb;
+  margin: 0 0 18px;
 }
 
 .achievement {
-    color: #aaa;
-    background: #19191f;
-    border-radius: 10px;
-    padding: 12px;
-    margin: 8px 0;
+  font-size: 18px;
+  line-height: 1.4;
+  color: #d4c4d3;
+  padding: 10px 0;
+  border-bottom: 1px solid #453248;
+}
+
+.achievement:last-child { border: none; }
+
+.chain {
+  text-align: center;
+  color: #765477;
+  font-size: 24px;
+  letter-spacing: 10px;
+  margin: 24px 0;
 }
 
 footer {
-    color: #555;
-    margin-top: 35px;
-    font-size: 12px;
+  text-align: center;
+  color: #806c83;
+  font-size: 15px;
+  letter-spacing: 3px;
+  margin-top: 30px;
+}
+
+@media (max-width: 380px) {
+  .social { font-size: 10px; }
+  .achievement { font-size: 16px; }
 }
 </style>
 </head>
 
 <body>
-<div class="container">
+<main class="container">
 
+  <div class="top-symbol">✧ 🦋 † 🦋 ✧</div>
+
+  <header class="profile">
     <div class="avatar">🐈‍⬛</div>
+    <h1>† BARС †</h1>
+    <div class="subtitle">STREAMER • GAMER • MENACE</div>
+    <div class="decor">🦋 † 🖤 † 🦋</div>
+  </header>
 
-    <h1>BARС</h1>
-    <p class="description">
-        Стример, игрок и будущая легенда интернета 👅
-    </p>
+  <div class="section-title">† SUPPORT ME †</div>
 
-    <div class="links">
-        <a href="https://www.twitch.tv/ТВОЙ_НИК" target="_blank">🟣 TWITCH</a>
-        <a href="https://www.youtube.com/@BarsPlay_y" target="_blank">🔴 YOUTUBE</a>
-        <a href="https://www.instagram.com/barsm9y" target="_blank">📸 INSTAGRAM</a>
-        <a href="https://t.me/BarsPlay_y" target="_blank">✈️ TELEGRAM</a>
-    </div>
+  <div class="donations">
 
-    <h2>🏆 МОИ ДОСТИЖЕНИЯ</h2>
+    <!-- ВСТАВЬ СЮДА ССЫЛКУ НА ЕВРОПЕЙСКИЙ ДОНАТ -->
+    <a class="button eu" href="ССЫЛКА_НА_EU_ДОНАТ">
+      <span>🦋</span> DONATE EU
+    </a>
 
-    <div class="achievement">10 LVL FACEIT • GLOBAL ELITE</div>
-    <div class="achievement">Приручил Гигантозавра в ARK</div>
-    <div class="achievement">Поймал вилку ногой</div>
-    <div class="achievement">Победил кабана в Valheim</div>
-    <div class="achievement">Мечтаю озвучить хентай</div>
+    <!-- ВСТАВЬ СЮДА ССЫЛКУ НА DONATIONALERTS -->
+    <a class="button ru" href="ССЫЛКА_НА_RU_ДОНАТ">
+      <span>†</span> DONATE RU
+    </a>
 
-    <footer>© 2026 BARС. Все права защищены.</footer>
+  </div>
 
-</div>
+  <div class="section-title">† FIND ME †</div>
+
+  <div class="socials">
+
+    <!-- Twitch -->
+    <a class="social" href="ССЫЛКА_НА_TWITCH" target="_blank">
+      <svg viewBox="0 0 24 24">
+        <path d="M4 2 1 6v14h5v3h4l3-3h4l6-6V2H4zm17 11-4 4h-5l-3 3v-3H5V4h16v9zM14 6h2v6h-2zm-5 0h2v6H9z"/>
+      </svg>
+      TWITCH
+    </a>
+
+    <!-- YouTube -->
+    <a class="social" href="https://www.youtube.com/@BarsPlay_y" target="_blank">
+      <svg viewBox="0 0 24 24">
+        <path d="M23.5 6.2a3 3 0 0 0-2.1-2.1C19.5 3.6 12 3.6 12 3.6s-7.5 0-9.4.5A3 3 0 0 0 .5 6.2 31 31 0 0 0 0 12a31 31 0 0 0 .5 5.8 3 3 0 0 0 2.1 2.1c1.9.5 9.4.5 9.4.5s7.5 0 9.4-.5a3 3 0 0 0 2.1-2.1A31 31 0 0 0 24 12a31 31 0 0 0-.5-5.8zM9.6 15.6V8.4l6.3 3.6-6.3 3.6z"/>
+      </svg>
+      YOUTUBE
+    </a>
+
+    <!-- TikTok -->
+    <a class="social" href="https://www.tiktok.com/@bar7ikk" target="_blank">
+      <svg viewBox="0 0 24 24">
+        <path d="M19.6 6.2a5.5 5.5 0 0 1-3.5-3.5A6 6 0 0 1 15.8 1h-4v14.2a2.9 2.9 0 1 1-2.9-2.9c.3 0 .6 0 .9.1v-4a7 7 0 1 0 5.9 6.8V8a9.5 9.5 0 0 0 5.2 1.6V5.7c-.5.1-.9.5-1.3.5z"/>
+      </svg>
+      TIKTOK
+    </a>
+
+    <!-- Telegram -->
+    <a class="social" href="https://t.me/BarsPlay_y" target="_blank">
+      <svg viewBox="0 0 24 24">
+        <path d="M22 2 2 10l7 3 3 9 4-6 5 4 1-18zM9.8 12.2 19 5l-7.3 8.8-.3 4.3-1.6-5.9z"/>
+      </svg>
+      TELEGRAM
+    </a>
+
+  </div>
+
+  <div class="chain">⛓ † ⛓</div>
+
+  <section class="achievements">
+    <h2>🏆 МОИ ВЕЛИЧАЙШИЕ ДОСТИЖЕНИЯ:</h2>
+
+    <div class="achievement">— 10 лвл FACEIT, Global Elite в CS.</div>
+    <div class="achievement">— Играя в Valorant, ни разу не был изнасилован фанатками.</div>
+    <div class="achievement">— В ARK: Evolved приручил Гигантозавра.</div>
+    <div class="achievement">— Поймал вилку ногой, когда она упала со стола.</div>
+    <div class="achievement">— В PUBG почти апнул Мастера (Diamond 1 в пике — читерые х**сосы).</div>
+    <div class="achievement">— Играя в Little Company, ни разу не заплакал (почти).</div>
+    <div class="achievement">— В Valheim поборол кабана.</div>
+    <div class="achievement">— Почти не испугался двух проходящих мимо женщин.</div>
+    <div class="achievement">— Мечтаю озвучить хентай.</div>
+  </section>
+
+  <div class="chain">🦋 ⛓ 🦋</div>
+
+  <footer>† MADE WITH QUESTIONABLE INTENTIONS †</footer>
+
+</main>
 </body>
 </html>
